@@ -9,13 +9,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={descripcion} />
-  <link rel="icon" href={`${base}/logo.png`} />
+  <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+  <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
   <title>{titulo === "Curiosida.devs" ? titulo : `${titulo} · Curiosida.devs`}</title>
   <Analytics />
 </head>
 <body>
   <header class="cab">
-    <a class="marca" href={`${base}/`}><img src={`${base}/logo.png`} alt="" width="40" height="40" /> Curiosida.devs</a>
+    <a class="marca" href={`${base}/`}><img src={`${base}/logo-sm.png`} alt="" width="40" height="40" /> Curiosida.devs</a>
     <nav aria-label="Principal">
       <a href={`${base}/30-dias-de-python/`}>30 días de Python</a>
       <a href={`${base}/guias/`}>Guías</a>
