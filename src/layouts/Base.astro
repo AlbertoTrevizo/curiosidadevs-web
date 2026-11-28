@@ -2,6 +2,8 @@
 import Analytics from "@vercel/analytics/astro";
 const { titulo = "Curiosida.devs", descripcion = "Aprende programación con ejemplos sencillos." } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const tituloCompleto = titulo === "Curiosida.devs" ? titulo : `${titulo} · Curiosida.devs`;
+const og = new URL(`${base}/og.png`, Astro.site);
 ---
 <!doctype html>
 <html lang="es">
@@ -11,7 +13,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <meta name="description" content={descripcion} />
   <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
   <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
-  <title>{titulo === "Curiosida.devs" ? titulo : `${titulo} · Curiosida.devs`}</title>
+  <title>{tituloCompleto}</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Curiosida.devs" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:title" content={tituloCompleto} />
+  <meta property="og:description" content={descripcion} />
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Curiosida.devs: aprende programación con ejemplos sencillos" />
+  <meta name="twitter:card" content="summary_large_image" />
   <Analytics />
 </head>
 <body>
