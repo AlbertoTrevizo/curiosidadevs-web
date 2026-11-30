@@ -1,0 +1,48 @@
+{
+  "dia": 13,
+  "tema": "List comprehension",
+  "modo": "claro",
+  "que_es": [
+    "¿Qué es una list comprehension?",
+    "pares = [n for n in nums if n % 2 == 0]"
+  ],
+  "ejercicios": [
+    {
+      "titulo": "Precios al doble",
+      "nivel": "facil",
+      "codigo": "precios = [5, 10, 15]\n# TODO: lista nueva con cada precio x 2\n#       e imprímela\n# Resultado esperado: [10, 20, 30]",
+      "salida": "[10, 20, 30]"
+    },
+    {
+      "titulo": "Mayores de edad",
+      "nivel": "facil",
+      "codigo": "edades = [12, 18, 25, 9, 30]\n# TODO: solo las edades >= 18\n#       e imprime la lista\n# Resultado esperado: [18, 25, 30]",
+      "salida": "[18, 25, 30]"
+    },
+    {
+      "titulo": "Nombres en mayúsculas",
+      "nivel": "facil",
+      "codigo": "nombres = [\"ana\", \"luis\", \"eva\"]\n# TODO: lista con cada nombre .upper()\n#       e imprímela\n# Esperado: ['ANA', 'LUIS', 'EVA']",
+      "salida": "['ANA', 'LUIS', 'EVA']"
+    },
+    {
+      "titulo": "¿Cuántos días de calor?",
+      "nivel": "medio",
+      "codigo": "temps = [18, 31, 25, 35, 29]\n# TODO 1: lista con las mayores a 30\n# TODO 2: imprime cuántas son con len\n# Resultado esperado: 2",
+      "salida": "2"
+    },
+    {
+      "titulo": "Mi primera lambda",
+      "nivel": "medio",
+      "codigo": "# TODO: crea cuadrado con lambda\n#       (x por x) e imprime cuadrado(4)\n# Resultado esperado: 16",
+      "salida": "16"
+    },
+    {
+      "titulo": "Reto: rebajas",
+      "nivel": "reto",
+      "codigo": "precios = [80, 150, 200, 95]\n# TODO: en una sola línea, lista con 10% de descuento (p * 0.9)\n#       solo de los precios mayores a 100, e imprímela\n# Resultado esperado: [135.0, 180.0]",
+      "ancho": true,
+      "salida": "[135.0, 180.0]"
+    }
+  ]
+}
