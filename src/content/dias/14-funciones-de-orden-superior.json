@@ -1,0 +1,48 @@
+{
+  "dia": 14,
+  "tema": "Funciones de orden superior",
+  "modo": "oscuro",
+  "que_es": [
+    "¿Qué es una función de orden superior?",
+    "map(funcion, lista)  # recibe otra función"
+  ],
+  "ejercicios": [
+    {
+      "titulo": "Triple con map",
+      "nivel": "facil",
+      "codigo": "nums = [1, 2, 3]\n# TODO: con map y lambda, multiplica\n#       cada número por 3 e imprime\n#       el resultado (usa list)\n# Resultado esperado: [3, 6, 9]",
+      "salida": "[3, 6, 9]"
+    },
+    {
+      "titulo": "Mayores de edad",
+      "nivel": "facil",
+      "codigo": "edades = [15, 20, 17, 30]\n# TODO: con filter, quédate con las\n#       edades >= 18 e imprímelas\n#       (usa list)\n# Resultado esperado: [20, 30]",
+      "salida": "[20, 30]"
+    },
+    {
+      "titulo": "Total de gastos",
+      "nivel": "facil",
+      "codigo": "from functools import reduce\ngastos = [50, 30, 20]\n# TODO: suma todo con reduce\n#       e imprime el total\n# Resultado esperado: 100",
+      "salida": "100"
+    },
+    {
+      "titulo": "Largo de palabras",
+      "nivel": "medio",
+      "codigo": "palabras = [\"sol\", \"luna\", \"estrella\"]\n# TODO: con map y len, cuántas letras\n#       tiene cada palabra e imprímelo\n#       (usa list)\n# Resultado esperado: [3, 4, 8]",
+      "salida": "[3, 4, 8]"
+    },
+    {
+      "titulo": "De Celsius a Fahrenheit",
+      "nivel": "medio",
+      "codigo": "celsius = [0, 10, 20]\n# TODO: map con lambda c: c * 9/5 + 32\n#       e imprime la lista (usa list)\n# Resultado esperado: [32.0, 50.0, 68.0]",
+      "salida": "[32.0, 50.0, 68.0]"
+    },
+    {
+      "titulo": "Reto: el ticket con descuento",
+      "nivel": "reto",
+      "codigo": "from functools import reduce\nprecios = [40, 120, 80, 200]\n# TODO 1: filter: solo los precios mayores a 50\n# TODO 2: map: a cada uno aplícale 50% de descuento (p * 0.5)\n# TODO 3: reduce: suma el total a pagar e imprímelo\n# Resultado esperado: 200.0",
+      "ancho": true,
+      "salida": "200.0"
+    }
+  ]
+}
