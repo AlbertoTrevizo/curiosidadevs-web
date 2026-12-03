@@ -1,0 +1,50 @@
+{
+ "dia": 15,
+ "tema": "Tipos de error",
+ "modo": "claro",
+ "que_es": [
+  "¿Qué es un tipo de error?",
+  "TypeError  # el nombre te dice qué salió mal"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "Sumar texto con número",
+   "nivel": "facil",
+   "codigo": "edad = \"20\"\nprint(edad + 1)\n# TODO: arréglalo con int()\n# Resultado esperado: 21",
+   "salida": "21"
+  },
+  {
+   "titulo": "Decimal en texto",
+   "nivel": "facil",
+   "codigo": "error = \"\"  # TODO 1: nombre del error\nprint(int(\"3.5\"))\n# TODO 2: arréglalo con float() y int()\n# Resultado esperado: 3",
+   "salida": "3",
+   "prueba": "assert error.strip() == \"ValueError\", \"Pista: escribe en error el nombre del error que da int('3.5')\""
+  },
+  {
+   "titulo": "Entre cero",
+   "nivel": "facil",
+   "codigo": "personas = 0\nprint(100 / personas)\n# TODO: si personas es 0, imprime\n#       \"sin personas\" en vez del error\n# Resultado esperado: sin personas",
+   "salida": "sin personas"
+  },
+  {
+   "titulo": "Un lugar de más",
+   "nivel": "medio",
+   "codigo": "error = \"\"  # TODO 1: nombre del error\nfrutas = [\"pera\", \"uva\"]\nprint(frutas[2])\n# TODO 2: imprime la última fruta\n# Resultado esperado: uva",
+   "salida": "uva",
+   "prueba": "assert error.strip() == \"IndexError\", \"Pista: escribe en error el nombre del error de frutas[2]\""
+  },
+  {
+   "titulo": "La llave que no existe",
+   "nivel": "medio",
+   "codigo": "contacto = {\"nombre\": \"Ana\"}\nprint(contacto[\"edad\"])\n# TODO: usa .get() para que imprima\n#       \"?\" si no existe la llave\n# Resultado esperado: ?",
+   "salida": "?"
+  },
+  {
+   "titulo": "Reto: ¿qué error es cada uno?",
+   "nivel": "reto",
+   "codigo": "# TODO: guarda en a, b, c, d el nombre del\n# error de cada línea, sin ejecutarla\n# a) \"hola\" + 5     b) int(\"x\")     c) 10 / 0     d) [1, 2][5]\na = \"\"\nb = \"\"\nc = \"\"\nd = \"\"\n# Resultado esperado: TypeError, ValueError, ZeroDivisionError, IndexError",
+   "ancho": true,
+   "prueba": "assert a.strip() == \"TypeError\", \"Pista a: sumar texto con número\"\nassert b.strip() == \"ValueError\", \"Pista b: el texto no es un número válido\"\nassert c.strip() == \"ZeroDivisionError\", \"Pista c: dividir entre cero\"\nassert d.strip() == \"IndexError\", \"Pista d: ese lugar no existe en la lista\""
+  }
+ ]
+}
