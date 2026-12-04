@@ -1,0 +1,47 @@
+{
+ "dia": 16,
+ "tema": "Fechas y horas",
+ "modo": "oscuro",
+ "que_es": [
+  "¿Qué es datetime?",
+  "date(2000, 1, 15)  # año, mes y día"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "Tu fecha",
+   "nivel": "facil",
+   "codigo": "from datetime import date\n# TODO: guarda en navidad el 25 de\n#       diciembre de 2026 e imprime\n#       su año y su mes\n# Resultado esperado: 2026 12",
+   "salida": "2026 12"
+  },
+  {
+   "titulo": "¿Qué día cae?",
+   "nivel": "facil",
+   "codigo": "from datetime import date\nd = date(2026, 12, 25)\n# TODO: imprime el día de la semana\n#       con strftime(\"%A\")\n# Resultado esperado: Friday",
+   "salida": "Friday"
+  },
+  {
+   "titulo": "Formato mexicano",
+   "nivel": "facil",
+   "codigo": "from datetime import date\nd = date(2026, 3, 8)\n# TODO: imprime la fecha como 08/03/2026\n#       con strftime(\"%d/%m/%Y\")\n# Resultado esperado: 08/03/2026",
+   "salida": "08/03/2026"
+  },
+  {
+   "titulo": "En español",
+   "nivel": "medio",
+   "codigo": "from datetime import date\ndias = [\"lunes\", \"martes\", \"miércoles\",\n        \"jueves\", \"viernes\", \"sábado\",\n        \"domingo\"]\nd = date(2026, 12, 25)\n# TODO: imprime el día en español\n#       usando weekday() y la lista\n# Resultado esperado: viernes",
+   "salida": "viernes"
+  },
+  {
+   "titulo": "¿Cuántos días faltan?",
+   "nivel": "medio",
+   "codigo": "from datetime import date\ninicio = date(2026, 1, 1)\nfin = date(2026, 12, 25)\n# TODO: imprime cuántos días hay\n#       entre inicio y fin (.days)\n# Resultado esperado: 358",
+   "salida": "358"
+  },
+  {
+   "titulo": "Reto: ¿fin de semana?",
+   "nivel": "reto",
+   "codigo": "from datetime import date\nfechas = [date(2026, 5, 1), date(2026, 5, 2), date(2026, 5, 3), date(2026, 5, 4)]\n# TODO: imprime cuántas fechas caen en fin de semana (weekday() da 5 o 6)\n# Resultado esperado: 2",
+   "salida": "2"
+  }
+ ]
+}
