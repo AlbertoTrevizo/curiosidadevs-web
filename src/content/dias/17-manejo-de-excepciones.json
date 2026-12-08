@@ -1,0 +1,47 @@
+{
+ "dia": 17,
+ "tema": "Manejo de excepciones",
+ "modo": "claro",
+ "que_es": [
+  "¿Qué es manejar una excepción?",
+  "try: ... except ValueError: ...  # atrápalo"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "Número o mensaje",
+   "nivel": "facil",
+   "codigo": "texto = \"tres\"\n# TODO: convierte texto con int() dentro\n#       de un try; si falla, imprime\n#       \"Solo números\"\n# Resultado esperado: Solo números",
+   "salida": "Solo números"
+  },
+  {
+   "titulo": "Nadie en la mesa",
+   "nivel": "facil",
+   "codigo": "total = 300\npersonas = 0\n# TODO: atrapa el ZeroDivisionError y\n#       imprime \"Nadie en la mesa\"\nprint(total / personas)\n# Resultado esperado: Nadie en la mesa",
+   "salida": "Nadie en la mesa"
+  },
+  {
+   "titulo": "La llave que no está",
+   "nivel": "facil",
+   "codigo": "contacto = {\"nombre\": \"Ana\"}\n# TODO: intenta imprimir contacto[\"edad\"]\n#       y si da KeyError, imprime\n#       \"Sin edad\"\n# Resultado esperado: Sin edad",
+   "salida": "Sin edad"
+  },
+  {
+   "titulo": "Si todo sale bien",
+   "nivel": "medio",
+   "codigo": "texto = \"8\"\n# TODO: en el try convierte texto a int;\n#       en else imprime el doble;\n#       en finally imprime \"listo\"\n# Resultado esperado: 16 listo",
+   "salida": "16 listo"
+  },
+  {
+   "titulo": "Solo lo que falla",
+   "nivel": "medio",
+   "codigo": "edades = [\"20\", \"quince\", \"31\"]\n# TODO: recorre edades; convierte cada\n#       una dentro de un try y suma las\n#       que sí son números en total\ntotal = 0\n# Resultado esperado: total vale 51",
+   "prueba": "assert total == 51, \"Pista: suma 20 y 31; \\\"quince\\\" debe caer en el except sin tronar.\""
+  },
+  {
+   "titulo": "Reto: promedio sin tronar",
+   "nivel": "reto",
+   "codigo": "notas = [\"9\", \"8\", \"diez\", \"7\", \"0\"]\n# TODO: convierte cada nota con try/except, ignora las que no son número\n#       e imprime el promedio de las válidas (sin dividir entre cero si no hubiera ninguna)\n# Resultado esperado: 6.0",
+   "salida": "6.0"
+  }
+ ]
+}
