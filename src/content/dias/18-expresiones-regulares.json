@@ -1,0 +1,47 @@
+{
+ "dia": 18,
+ "tema": "Expresiones regulares",
+ "modo": "oscuro",
+ "que_es": [
+  "¿Qué es una expresión regular?",
+  "re.findall(r\"\\d+\", texto)  # busca por forma"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "Todos los números",
+   "nivel": "facil",
+   "codigo": "import re\npedido = \"3 tacos y 12 quesadillas\"\n# TODO: con findall y r\"\\d+\" saca los\n#       números e imprímelos\n# Resultado esperado: ['3', '12']",
+   "salida": "['3', '12']"
+  },
+  {
+   "titulo": "¿Cuántos hay?",
+   "nivel": "facil",
+   "codigo": "import re\ntexto = \"Mesa 4, 2 aguas y 15 tacos\"\n# TODO: imprime cuántos números hay\n# Resultado esperado: 3",
+   "salida": "3"
+  },
+  {
+   "titulo": "¿Tiene un número?",
+   "nivel": "facil",
+   "codigo": "import re\nclave = \"gato123\"\n# TODO: con re.search imprime True si\n#       clave tiene al menos un dígito\n# Resultado esperado: True",
+   "salida": "True"
+  },
+  {
+   "titulo": "Códigos postales",
+   "nivel": "medio",
+   "codigo": "import re\ntexto = \"CP 06600 y CP 44100, piso 33\"\n# TODO: saca solo los números de cinco\n#       dígitos con r\"\\d{5}\"\n# Resultado esperado:\n# ['06600', '44100']",
+   "salida": "['06600', '44100']"
+  },
+  {
+   "titulo": "Solo las palabras",
+   "nivel": "medio",
+   "codigo": "import re\nfrase = \"Hola, ¿cómo estás?\"\n# TODO: saca las palabras con r\"\\w+\"\n#       e imprímelas\n# Resultado esperado:\n# ['Hola', 'cómo', 'estás']",
+   "salida": "['Hola', 'cómo', 'estás']"
+  },
+  {
+   "titulo": "Reto: teléfonos con espacios",
+   "nivel": "reto",
+   "codigo": "import re\nchat = \"Llama a Ana al 5512345678 o a Luis al 55 8765 4321\"\n# TODO 1: imprime los teléfonos de 10 dígitos seguidos\n# TODO 2: quita los espacios del chat con replace e imprime de nuevo los teléfonos\n# Resultado esperado: ['5512345678'] y luego ['5512345678', '5587654321']",
+   "salida": "['5512345678'] ['5512345678', '5587654321']"
+  }
+ ]
+}
