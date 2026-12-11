@@ -1,0 +1,47 @@
+{
+ "dia": 19,
+ "tema": "Manejo de archivos",
+ "modo": "claro",
+ "que_es": [
+  "¿Qué es open()?",
+  "open(\"notas.txt\", \"a\")  # r leer · w escribir · a agregar"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "Tu primer archivo",
+   "nivel": "facil",
+   "codigo": "# TODO 1: crea saludo.txt con \"w\" y\n#         escribe \"Hola\"\n# TODO 2: ábrelo con \"r\" e imprime\n#         lo que tiene\n# Resultado esperado: Hola",
+   "salida": "Hola"
+  },
+  {
+   "titulo": "Agrega al final",
+   "nivel": "facil",
+   "codigo": "with open(\"compras.txt\", \"w\") as f:\n    f.write(\"leche\\n\")\n# TODO: agrega \"pan\" con el modo \"a\" y\n#       luego imprime el archivo\n# Resultado esperado: leche pan",
+   "salida": "leche pan"
+  },
+  {
+   "titulo": "Línea por línea",
+   "nivel": "facil",
+   "codigo": "with open(\"frutas.txt\", \"w\") as f:\n    f.write(\"pera\\nuva\\n\")\n# TODO: lee el archivo con un for e\n#       imprime cada fruta en mayúsculas\n# Resultado esperado: PERA UVA",
+   "salida": "PERA UVA"
+  },
+  {
+   "titulo": "La trampa de la w",
+   "nivel": "medio",
+   "codigo": "with open(\"diario.txt\", \"w\") as f:\n    f.write(\"lunes\\n\")\nwith open(\"diario.txt\", \"w\") as f:\n    f.write(\"martes\\n\")\n# TODO: cambia una letra para que no se\n#       pierda el lunes; luego imprime\n#       el archivo\n# Resultado esperado: lunes martes",
+   "salida": "lunes martes"
+  },
+  {
+   "titulo": "Cuenta las líneas",
+   "nivel": "medio",
+   "codigo": "with open(\"tareas.txt\", \"w\") as f:\n    f.write(\"barrer\\nlavar\\nestudiar\\n\")\n# TODO: ábrelo con \"r\" e imprime cuántas\n#       líneas tiene (readlines)\n# Resultado esperado: 3",
+   "salida": "3"
+  },
+  {
+   "titulo": "Reto: bitácora",
+   "nivel": "reto",
+   "codigo": "with open(\"bitacora.txt\", \"w\") as f:\n    f.write(\"inicio\\n\")\n# TODO 1: con \"a\" y un for, agrega tres líneas: \"día 1\", \"día 2\" y \"día 3\"\n# TODO 2: lee el archivo e imprime cuántas líneas tiene y la última (sin el salto de línea)\n# Resultado esperado: 4 día 3",
+   "salida": "4 día 3"
+  }
+ ]
+}
