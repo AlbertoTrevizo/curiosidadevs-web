@@ -1,0 +1,47 @@
+{
+ "dia": 29,
+ "tema": "Construir una API",
+ "modo": "claro",
+ "que_es": [
+  "¿Qué es construir una API?",
+  "@app.route(\"/menu\", methods=[\"POST\"])  # misma dirección, otro verbo"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "¿Qué verbo?",
+   "nivel": "facil",
+   "codigo": "# TODO: completa con \"GET\" o \"POST\"\nverbos = {\n    \"ver el menú\": \"\",\n    \"agregar un platillo\": \"\",\n}\nprint(verbos)\n# Resultado esperado: GET y POST",
+   "prueba": "assert verbos == {\"ver el menú\": \"GET\", \"agregar un platillo\": \"POST\"}, \"Pista: GET es para pedir datos; POST, para mandar algo nuevo.\""
+  },
+  {
+   "titulo": "Todas las tareas",
+   "nivel": "facil",
+   "codigo": "tareas = [\n  {\"id\": 1, \"titulo\": \"estudiar\"},\n  {\"id\": 2, \"titulo\": \"correr\"},\n]\n# GET /tareas\n# TODO: haz que ver_tareas devuelva\n#       la lista completa\ndef ver_tareas():\n    return []\nprint(len(ver_tareas()))\n# Resultado esperado: 2",
+   "salida": "2"
+  },
+  {
+   "titulo": "Solo una",
+   "nivel": "medio",
+   "codigo": "tareas = [\n  {\"id\": 1, \"titulo\": \"estudiar\"},\n  {\"id\": 2, \"titulo\": \"correr\"},\n]\n# GET /tareas/<int:id>\n# TODO: busca la tarea con ese id y\n#       devuélvela\ndef tarea(id):\n    return {}\nprint(tarea(2)[\"titulo\"])\n# Resultado esperado: correr",
+   "salida": "correr"
+  },
+  {
+   "titulo": "Agregar con POST",
+   "nivel": "medio",
+   "codigo": "tareas = [{\"id\": 1, \"titulo\": \"estudiar\"}]\n# POST /tareas\n# TODO: agrega nueva a la lista y\n#       devuélvela\ndef agregar(nueva):\n    return nueva\nagregar({\"id\": 2, \"titulo\": \"leer\"})\nprint(len(tareas))\n# Resultado esperado: 2",
+   "salida": "2"
+  },
+  {
+   "titulo": "En tu compu: la API de tareas",
+   "nivel": "medio",
+   "codigo": "# pip install flask\nfrom flask import Flask, jsonify\napp = Flask(__name__)\ntareas = [{\"id\": 1, \"titulo\": \"estudiar\"},\n          {\"id\": 2, \"titulo\": \"correr\"}]\n# TODO 1: ruta /tareas\n# TODO 2: ruta /tareas/<int:id>\napp.run(debug=True)\n# Resultado esperado: abre\n#   localhost:5000/tareas/2",
+   "editor": false
+  },
+  {
+   "titulo": "Reto: si no existe, 404",
+   "nivel": "reto",
+   "codigo": "tareas = [{\"id\": 1, \"titulo\": \"estudiar\"}, {\"id\": 2, \"titulo\": \"correr\"}]\n# TODO: devuelve (tarea, 200) si existe, o ({\"error\": \"no existe\"}, 404) si no\ndef tarea(id):\n    return {}, 200\n\nprint(tarea(2))\nprint(tarea(9))\n# Resultado esperado: ({'id': 2, 'titulo': 'correr'}, 200) / ({'error': 'no existe'}, 404)",
+   "prueba": "assert tarea(2) == ({\"id\": 2, \"titulo\": \"correr\"}, 200) and tarea(9) == ({\"error\": \"no existe\"}, 404), \"Pista: recorre la lista; si al final no la encontraste, return {'error': 'no existe'}, 404\""
+  }
+ ]
+}
