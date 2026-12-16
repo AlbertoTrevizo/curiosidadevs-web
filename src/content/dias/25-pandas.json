@@ -1,0 +1,47 @@
+{
+ "dia": 25,
+ "tema": "Pandas",
+ "modo": "claro",
+ "que_es": [
+  "¿Qué es pandas?",
+  "df[df[\"precio\"] < 50]  # filtra una tabla en una línea"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "Tu primera tabla",
+   "nivel": "facil",
+   "codigo": "import pandas as pd\n# TODO: crea df con dos columnas:\n#   \"fruta\": [\"mango\", \"uva\", \"kiwi\"]\n#   \"precio\": [25, 40, 18]\ndf = None\nprint(df)\n# Resultado esperado: una tabla de 3 filas",
+   "prueba": "assert df is not None and len(df) == 3 and list(df.columns) == [\"fruta\", \"precio\"], \"Pista: pd.DataFrame({...}) con las llaves fruta y precio.\""
+  },
+  {
+   "titulo": "El más caro",
+   "nivel": "facil",
+   "codigo": "import pandas as pd\ndf = pd.DataFrame({\n    \"producto\": [\"leche\", \"pan\",\n                 \"huevo\", \"café\"],\n    \"precio\": [30, 45, 60, 120],\n})\n# TODO: guarda en caro el precio más\n#       alto con .max()\ncaro = 0\n# Resultado esperado: 120",
+   "prueba": "assert caro == 120, \"Pista: df['precio'].max()\""
+  },
+  {
+   "titulo": "La condición",
+   "nivel": "facil",
+   "codigo": "import pandas as pd\ndf = pd.DataFrame({\n    \"producto\": [\"leche\", \"pan\",\n                 \"huevo\", \"café\"],\n    \"precio\": [30, 45, 60, 120],\n})\n# TODO: guarda en mask la condición\n#       precio menor a 50\nmask = None\nprint(mask)\n# Resultado esperado:\n#   True True False False",
+   "prueba": "assert mask is not None and list(mask) == [True, True, False, False], \"Pista: df['precio'] < 50\""
+  },
+  {
+   "titulo": "El filtro",
+   "nivel": "medio",
+   "codigo": "import pandas as pd\ndf = pd.DataFrame({\n    \"producto\": [\"leche\", \"pan\",\n                 \"huevo\", \"café\"],\n    \"precio\": [30, 45, 60, 120],\n})\n# TODO: guarda en baratos solo las\n#       filas con precio menor a 50\nbaratos = df\nprint(baratos)\n# Resultado esperado: leche y pan",
+   "prueba": "assert list(baratos[\"producto\"]) == [\"leche\", \"pan\"], \"Pista: mete la condición entre los corchetes: df[df['precio'] < 50]\""
+  },
+  {
+   "titulo": "El grupo",
+   "nivel": "medio",
+   "codigo": "import pandas as pd\ndf = pd.DataFrame({\n    \"alumno\": [\"Ana\", \"Luis\",\n               \"Paty\", \"Leo\"],\n    \"calif\": [9, 5, 8, 6],\n})\n# TODO 1: guarda en buenos los de 8 o más\n# TODO 2: guarda en promedio el promedio\nbuenos = df\npromedio = 0\n# Resultado esperado: Ana y Paty / 7.0",
+   "prueba": "assert list(buenos[\"alumno\"]) == [\"Ana\", \"Paty\"], \"Pista: df[df['calif'] >= 8]\"\nassert promedio == 7, \"Pista: df['calif'].mean()\""
+  },
+  {
+   "titulo": "Reto: dos condiciones",
+   "nivel": "reto",
+   "codigo": "import pandas as pd\ndf = pd.DataFrame({\n    \"producto\": [\"leche\", \"queso\", \"pan\", \"yogurt\"],\n    \"precio\": [30, 85, 45, 20],\n    \"tipo\": [\"lácteo\", \"lácteo\", \"panadería\", \"lácteo\"],\n})\n# TODO: guarda en elegidos los lácteos de menos de 50\n#       (une las dos condiciones con & y ponle paréntesis a cada una)\nelegidos = df\n# Resultado esperado: leche y yogurt",
+   "prueba": "assert list(elegidos[\"producto\"]) == [\"leche\", \"yogurt\"], \"Pista: df[(cond1) & (cond2)]\""
+  }
+ ]
+}
