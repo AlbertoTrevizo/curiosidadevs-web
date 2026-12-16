@@ -1,0 +1,47 @@
+{
+ "dia": 20,
+ "tema": "Gestor de paquetes",
+ "modo": "oscuro",
+ "que_es": [
+  "¿Qué es pip?",
+  "pip install emoji  # se escribe en la terminal"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "¿De fábrica o de la comunidad?",
+   "nivel": "facil",
+   "codigo": "modulos = [\"math\", \"emoji\",\n           \"random\", \"requests\"]\n# TODO: guarda en fabrica los que ya\n#       vienen con Python\nfabrica = []\n# Resultado esperado: math y random",
+   "prueba": "assert sorted(fabrica) == [\"math\", \"random\"], \"Pista: math y random vienen con Python; emoji y requests se instalan con pip.\""
+  },
+  {
+   "titulo": "Lee el error",
+   "nivel": "facil",
+   "codigo": "# ModuleNotFoundError: No module\n#   named 'pyjokes'\n# TODO: guarda en falta el nombre del\n#       paquete que hay que instalar\nfalta = \"\"\n# Resultado esperado: pyjokes",
+   "prueba": "assert falta.strip() == \"pyjokes\", \"Pista: el nombre viene entre comillas al final del error.\""
+  },
+  {
+   "titulo": "El comando",
+   "nivel": "facil",
+   "codigo": "# TODO: guarda en comando lo que\n#       teclearías en la terminal para\n#       instalar pyjokes\ncomando = \"\"\n# Resultado esperado: pip install pyjokes",
+   "prueba": "assert \" \".join(comando.split()) in (\"pip install pyjokes\", \"pip3 install pyjokes\"), \"Pista: pip, luego install y el nombre del paquete.\""
+  },
+  {
+   "titulo": "Nombres distintos",
+   "nivel": "medio",
+   "codigo": "# Para importar PIL se instala \"pillow\"\n# TODO: completa el nombre para instalar\n#       bs4 (búscalo en pypi.org)\ninstalar = {\"PIL\": \"pillow\", \"bs4\": \"\"}\n# Resultado esperado: beautifulsoup4",
+   "prueba": "assert instalar.get(\"bs4\", \"\").strip() == \"beautifulsoup4\", \"Pista: en pypi.org, bs4 aparece como beautifulsoup4.\""
+  },
+  {
+   "titulo": "En tu compu",
+   "nivel": "medio",
+   "codigo": "# TODO 1: pip install emoji (terminal)\n# TODO 2: corre este código\nimport emoji\nprint(emoji.emojize(\"Python es :fire:\"))\n# Resultado esperado: Python es 🔥",
+   "editor": false
+  },
+  {
+   "titulo": "Reto: ¿qué tengo instalado?",
+   "nivel": "reto",
+   "codigo": "# TODO 1: en la terminal corre: pip list\n# TODO 2: instala pyjokes y vuelve a correr pip list: ¿apareció?\n# TODO 3: desinstálalo con: pip uninstall pyjokes\n# Resultado esperado: pyjokes aparece en la lista y luego desaparece",
+   "editor": false
+  }
+ ]
+}
