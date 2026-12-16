@@ -1,0 +1,53 @@
+{
+ "dia": 22,
+ "tema": "Web scraping",
+ "modo": "oscuro",
+ "que_es": [
+  "¿Qué es web scraping?",
+  "soup.find(\"p\", class_=\"price_color\").text  # el dato"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "El título",
+   "nivel": "facil",
+   "codigo": "from bs4 import BeautifulSoup\nhtml = \"<h1>Ofertas</h1><p>Hoy</p>\"\nsoup = BeautifulSoup(html, \"html.parser\")\n# TODO: imprime el texto de la\n#       etiqueta h1 con find y .text\n# Resultado esperado: Ofertas",
+   "salida": "Ofertas"
+  },
+  {
+   "titulo": "Con su clase",
+   "nivel": "facil",
+   "codigo": "from bs4 import BeautifulSoup\nhtml = \"\"\"<p class=\"marca\">Sony</p>\n<p class=\"precio\">$999</p>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\n# TODO: imprime solo el precio: busca\n#       la p con class_=\"precio\"\n# Resultado esperado: $999",
+   "salida": "$999"
+  },
+  {
+   "titulo": "¿Cuántos hay?",
+   "nivel": "facil",
+   "codigo": "from bs4 import BeautifulSoup\nhtml = \"\"\"<li class=\"libro\">Dune</li>\n<li class=\"libro\">Emma</li>\n<li class=\"libro\">Ana</li>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\n# TODO: imprime cuántos libros hay\n#       con find_all y len\n# Resultado esperado: 3",
+   "salida": "3"
+  },
+  {
+   "titulo": "Todos los precios",
+   "nivel": "medio",
+   "codigo": "from bs4 import BeautifulSoup\nhtml = \"\"\"<p class=\"precio\">$10</p>\n<p class=\"precio\">$25</p>\n<p class=\"precio\">$40</p>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\n# TODO: imprime el texto de cada precio\n#       (find_all + for)\n# Resultado esperado: $10 / $25 / $40",
+   "salida": "$10\n$25\n$40"
+  },
+  {
+   "titulo": "¿Cuánto es todo?",
+   "nivel": "medio",
+   "codigo": "from bs4 import BeautifulSoup\nhtml = \"\"\"<p class=\"precio\">$10</p>\n<p class=\"precio\">$25</p>\n<p class=\"precio\">$40</p>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\n# TODO: suma los precios: quita el \"$\"\n#       y conviértelos con int()\n# Resultado esperado: 75",
+   "salida": "75"
+  },
+  {
+   "titulo": "En tu compu: una página real",
+   "nivel": "medio",
+   "codigo": "import requests\nfrom bs4 import BeautifulSoup\n# TODO: trae books.toscrape.com e\n#       imprime el precio del primer\n#       libro (p, class_=\"price_color\")\n# Resultado esperado: £51.77",
+   "editor": false
+  },
+  {
+   "titulo": "Reto: frases y autores",
+   "nivel": "reto",
+   "codigo": "from bs4 import BeautifulSoup\nhtml = \"\"\"<div class=\"quote\"><span class=\"text\">Sé tú mismo</span><small class=\"author\">Wilde</small></div>\n<div class=\"quote\"><span class=\"text\">Sigue nadando</span><small class=\"author\">Dory</small></div>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\n# TODO: por cada div quote, imprime \"autor: frase\"\n# Resultado esperado: Wilde: Sé tú mismo / Dory: Sigue nadando",
+   "salida": "Wilde: Sé tú mismo\nDory: Sigue nadando"
+  }
+ ]
+}
