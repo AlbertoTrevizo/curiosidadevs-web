@@ -1,0 +1,47 @@
+{
+ "dia": 30,
+ "tema": "¿Y ahora qué?",
+ "modo": "oscuro",
+ "que_es": [
+  "¿Y ahora qué?",
+  "agenda = {}  # empieza hoy, con veinte líneas"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "Agrega un contacto",
+   "nivel": "facil",
+   "codigo": "class Agenda:\n    def __init__(self):\n        self.contactos = {}\n    # TODO: agregar(nombre, telefono)\n    #       guarda el teléfono con el\n    #       nombre como llave\n\nmia = Agenda()\nmia.agregar(\"Ana\", \"555-1234\")\nprint(mia.contactos)\n# Resultado esperado:\n#   {'Ana': '555-1234'}",
+   "prueba": "assert mia.contactos == {\"Ana\": \"555-1234\"}, \"Pista: self.contactos[nombre] = telefono\""
+  },
+  {
+   "titulo": "Buscar",
+   "nivel": "facil",
+   "codigo": "class Agenda:\n    def __init__(self):\n        self.contactos = {\"Ana\": \"555\"}\n    # TODO: buscar(nombre) devuelve el\n    #       teléfono, o \"No está en la\n    #       agenda\" si no existe\n\nmia = Agenda()\nprint(mia.buscar(\"Ana\"))\nprint(mia.buscar(\"Luis\"))\n# Resultado esperado: 555 /\n#   No está en la agenda",
+   "salida": "555\nNo está en la agenda"
+  },
+  {
+   "titulo": "Guardar en un archivo",
+   "nivel": "medio",
+   "codigo": "import json\ncontactos = {\"Ana\": \"555-1234\",\n             \"Luis\": \"555-9876\"}\n# TODO: escribe contactos en\n#       agenda.json con json.dump\n# Resultado esperado: el archivo\n#   agenda.json con los 2 contactos",
+   "prueba": "import json as _j\nassert _j.load(open(\"agenda.json\")) == {\"Ana\": \"555-1234\", \"Luis\": \"555-9876\"}, \"Pista: with open('agenda.json', 'w') as f: json.dump(contactos, f)\""
+  },
+  {
+   "titulo": "Cargar del archivo",
+   "nivel": "medio",
+   "codigo": "import json\nwith open(\"agenda.json\", \"w\") as f:\n    json.dump({\"Eva\": \"555-0000\"}, f)\n# TODO: lee agenda.json con json.load\n#       y guárdalo en contactos\ncontactos = {}\nprint(contactos)\n# Resultado esperado:\n#   {'Eva': '555-0000'}",
+   "prueba": "assert contactos == {\"Eva\": \"555-0000\"}, \"Pista: with open('agenda.json') as f: contactos = json.load(f)\""
+  },
+  {
+   "titulo": "En tu compu: tu agenda",
+   "nivel": "medio",
+   "codigo": "# Junta todo en agenda.py:\n# TODO 1: la clase Agenda con agregar,\n#         buscar, guardar y cargar\n# TODO 2: al abrir, cargar(); al salir,\n#         guardar()\n# TODO 3: un menú con input():\n#         1) agregar 2) buscar 3) salir\n# Resultado esperado: cierras, abres\n#   y tus contactos siguen ahí",
+   "editor": false
+  },
+  {
+   "titulo": "Reto: el vigilante de precios",
+   "nivel": "reto",
+   "codigo": "precios = [1299, 1299, 1150, 999, 999]  # uno por día\nlimite = 1000\n# TODO: imprime el primer día (empezando en 1) en que el precio\n#       quedó por debajo del límite, con este formato: \"Día 4: $999\"\n# Resultado esperado: Día 4: $999",
+   "salida": "Día 4: $999"
+  }
+ ]
+}
