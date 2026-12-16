@@ -54,9 +54,10 @@ async function ejecuta(codigo: string, ejercicio: object): Promise<Res> {
   const w = await obtenerWorker();
   const id = ++nextId;
   return new Promise((ok) => {
-    const t = setTimeout(() => { matarWorker(); ok({ estado: "tiempo" }); }, 5000);
+    let t: ReturnType<typeof setTimeout> | undefined;
     w.addEventListener("message", function f(e) {
       if (e.data.id !== id) return;
+      if (e.data.cargado) { t = setTimeout(() => { matarWorker(); ok({ estado: "tiempo" }); }, 5000); return; }
       clearTimeout(t); w.removeEventListener("message", f); ok(e.data);
     });
     w.postMessage({ id, codigo, ejercicio });

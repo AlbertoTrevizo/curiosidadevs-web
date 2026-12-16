@@ -12,6 +12,8 @@ listo.then(() => self.postMessage({ ready: true }), (e) => self.postMessage({ re
 self.onmessage = async ({ data: { id, codigo, ejercicio } }) => {
   try {
     const py = await listo;
+    await py.loadPackagesFromImports(codigo); // pandas, bs4…: se descargan la primera vez que se importan
+    self.postMessage({ id, cargado: true }); // el límite de tiempo empieza a contar hasta aquí
     const revisar = py.globals.get("revisar");
     const dict = py.toPy(ejercicio);
     const r = revisar(codigo, dict);

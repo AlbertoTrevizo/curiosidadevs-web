@@ -28,7 +28,7 @@ const NIVEL = { facil: ["Fácil", "#2fb57a"], medio: ["Medio", "#d99a1e"], reto:
           {e.editor === false ? (
             <>
               <pre class="solo" set:html={aHtml(e.codigo)}></pre>
-              <p class="nota">Este hazlo en tu computadora: necesita dos archivos.</p>
+              <p class="nota">Este hazlo en tu computadora: no se puede en el navegador.</p>
             </>
           ) : (
             <Editor client:visible codigo={e.codigo} salida={e.salida} prueba={e.prueba} entrada={e.entrada} archivo={`ejercicio${i + 1}.py`} />
