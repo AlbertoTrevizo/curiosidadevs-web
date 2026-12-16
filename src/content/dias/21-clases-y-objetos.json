@@ -1,0 +1,47 @@
+{
+ "dia": 21,
+ "tema": "Clases y objetos",
+ "modo": "claro",
+ "que_es": [
+  "¿Qué es una clase?",
+  "class Cuenta:  # datos + acciones en un molde"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "Tu primera clase",
+   "nivel": "facil",
+   "codigo": "class Perro:\n    # TODO: crea __init__(self, nombre)\n    #       que guarde el nombre\n    pass\n\n# TODO: crea un Perro llamado Firulais\n#       e imprime su nombre\n# Resultado esperado: Firulais",
+   "salida": "Firulais"
+  },
+  {
+   "titulo": "Prende el foco",
+   "nivel": "facil",
+   "codigo": "class Foco:\n    def __init__(self):\n        self.prendido = False\n    # TODO: crea el método prender, que\n    #       ponga prendido en True\n\nf = Foco()\nf.prender()\nprint(f.prendido)\n# Resultado esperado: True",
+   "salida": "True"
+  },
+  {
+   "titulo": "Cada quien lo suyo",
+   "nivel": "facil",
+   "codigo": "class Contador:\n    def __init__(self):\n        self.total = 0\n    def sumar(self):\n        self.total += 1\n\na = Contador()\nb = Contador()\n# TODO: suma 2 veces en a y 1 en b, e\n#       imprime a.total y b.total\n# Resultado esperado: 2 1",
+   "salida": "2 1"
+  },
+  {
+   "titulo": "La alcancía",
+   "nivel": "medio",
+   "codigo": "class Alcancia:\n    def __init__(self):\n        self.ahorro = 0\n    # TODO 1: método guardar(cantidad)\n    # TODO 2: método sacar(cantidad); si\n    #   no alcanza, imprime \"No alcanza\"\n\nmia = Alcancia()\n# TODO 3: guarda 100, saca 30, saca 500\n#   e imprime mia.ahorro\n# Resultado esperado: No alcanza / 70",
+   "salida": "No alcanza 70"
+  },
+  {
+   "titulo": "Un método que responde",
+   "nivel": "medio",
+   "codigo": "class Rectangulo:\n    def __init__(self, ancho, alto):\n        self.ancho = ancho\n        self.alto = alto\n    # TODO: crea el método area, que\n    #       regrese ancho por alto\n\nr = Rectangulo(3, 4)\nprint(r.area())\n# Resultado esperado: 12",
+   "salida": "12"
+  },
+  {
+   "titulo": "Reto: el carrito",
+   "nivel": "reto",
+   "codigo": "class Carrito:\n    def __init__(self):\n        self.precios = []\n    # TODO 1: método agregar(precio), que lo guarde en la lista\n    # TODO 2: método total(), que regrese la suma de los precios\n\nc = Carrito()\n# TODO 3: agrega 50, 80 y 15, e imprime \"Total:\" y c.total()\n# Resultado esperado: Total: 145",
+   "salida": "Total: 145"
+  }
+ ]
+}
