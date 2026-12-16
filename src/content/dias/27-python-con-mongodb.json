@@ -1,0 +1,53 @@
+{
+ "dia": 27,
+ "tema": "Python con MongoDB",
+ "modo": "claro",
+ "que_es": [
+  "¿Qué es un documento?",
+  "{\"nombre\": \"Luis\", \"cumple\": \"3 de mayo\"}  # trae solo lo que tiene"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "Tu documento",
+   "nivel": "facil",
+   "codigo": "# TODO: guarda en perro un diccionario\n#       con nombre, edad y raza\nperro = {}\nprint(perro)\n# Resultado esperado: un diccionario\n#   con 3 llaves",
+   "prueba": "assert set(perro) == {\"nombre\", \"edad\", \"raza\"}, \"Pista: tres llaves: nombre, edad y raza.\""
+  },
+  {
+   "titulo": "Distintos en la misma colección",
+   "nivel": "facil",
+   "codigo": "mascotas = []\nperro = {\"nombre\": \"Fido\", \"edad\": 3}\npez = {\"nombre\": \"Nemo\",\n       \"color\": \"naranja\"}\n# TODO: agrega los dos a mascotas\n#       (como insert_one) e imprime\n#       cuántos hay\n# Resultado esperado: 2",
+   "salida": "2"
+  },
+  {
+   "titulo": "find_one a mano",
+   "nivel": "medio",
+   "codigo": "contactos = [\n  {\"nombre\": \"Ana\", \"correo\": \"a@x.mx\"},\n  {\"nombre\": \"Luis\", \"cumple\": \"3 mayo\"},\n]\n# TODO: busca el contacto con nombre\n#       \"Luis\" e imprime su cumple\n# Resultado esperado: 3 mayo",
+   "salida": "3 mayo"
+  },
+  {
+   "titulo": "¿Quién tiene correo?",
+   "nivel": "medio",
+   "codigo": "contactos = [\n  {\"nombre\": \"Ana\", \"correo\": \"a@x.mx\"},\n  {\"nombre\": \"Luis\", \"cumple\": \"3 mayo\"},\n  {\"nombre\": \"Eva\", \"correo\": \"e@x.mx\"},\n]\n# TODO: imprime el nombre de los que\n#       tienen la llave \"correo\"\n# Resultado esperado: Ana / Eva",
+   "salida": "Ana\nEva"
+  },
+  {
+   "titulo": "Pon orden",
+   "nivel": "medio",
+   "codigo": "agenda = [\n  {\"nombre\": \"Ana\", \"teléfono\": \"555-1\"},\n  {\"nombre\": \"Luis\", \"tel\": \"555-2\"},\n]\n# TODO: donde diga \"tel\", cámbialo a\n#       \"teléfono\" (usa pop)\nprint(agenda)\n# Resultado esperado: los dos con\n#   la llave \"teléfono\"",
+   "prueba": "assert all(\"teléfono\" in c and \"tel\" not in c for c in agenda), \"Pista: c['teléfono'] = c.pop('tel')\""
+  },
+  {
+   "titulo": "En tu compu: MongoDB de verdad",
+   "nivel": "medio",
+   "codigo": "# Con MongoDB instalado y\n# pip install pymongo:\nimport pymongo\ncli = pymongo.MongoClient()\nmascotas = cli[\"veterinaria\"][\"mascotas\"]\n# TODO 1: insert_one de un perro\n# TODO 2: insert_one de un pez\n# TODO 3: for m in mascotas.find():\n#             print(m)\n# Resultado esperado: dos documentos\n#   con campos distintos",
+   "editor": false
+  },
+  {
+   "titulo": "Reto: busca con una pista",
+   "nivel": "reto",
+   "codigo": "gente = [\n  {\"nombre\": \"Ana\", \"edad\": 30},\n  {\"nombre\": \"Luis\", \"edad\": 25},\n  {\"nombre\": \"Eva\", \"edad\": 30, \"ciudad\": \"León\"},\n]\n# TODO: crea find(coleccion, pista): devuelve los documentos que\n#       tienen TODAS las llaves y valores de la pista (como en Mongo)\ndef find(coleccion, pista):\n    return []\n\nprint([g[\"nombre\"] for g in find(gente, {\"edad\": 30})])\n# Resultado esperado: ['Ana', 'Eva']",
+   "prueba": "assert [g[\"nombre\"] for g in find(gente, {\"edad\": 30})] == [\"Ana\", \"Eva\"] and [g[\"nombre\"] for g in find(gente, {\"edad\": 30, \"ciudad\": \"León\"})] == [\"Eva\"], \"Pista: un documento entra si para cada llave k de la pista, d.get(k) == pista[k].\""
+  }
+ ]
+}
