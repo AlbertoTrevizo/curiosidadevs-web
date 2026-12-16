@@ -1,0 +1,47 @@
+{
+ "dia": 23,
+ "tema": "Entornos virtuales",
+ "modo": "claro",
+ "que_es": [
+  "¿Qué es un entorno virtual?",
+  "python -m venv venv  # un Python aparte para tu proyecto"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "Crear el entorno",
+   "nivel": "facil",
+   "codigo": "# TODO: guarda en comando lo que\n#       teclearías para crear un entorno\n#       llamado venv\ncomando = \"\"\n# Resultado esperado: python -m venv venv",
+   "prueba": "assert \" \".join(comando.split()) in (\"python -m venv venv\", \"python3 -m venv venv\"), \"Pista: python, -m, venv y el nombre del entorno (venv).\""
+  },
+  {
+   "titulo": "Activarlo",
+   "nivel": "facil",
+   "codigo": "# TODO: guarda en activar el comando\n#       para activarlo en Mac o Linux\nactivar = \"\"\n# Resultado esperado:\n#   source venv/bin/activate",
+   "prueba": "assert \" \".join(activar.split()) in (\"source venv/bin/activate\", \". venv/bin/activate\"), \"Pista: source y la ruta venv/bin/activate.\""
+  },
+  {
+   "titulo": "Salir",
+   "nivel": "facil",
+   "codigo": "# TODO: guarda en salir el comando\n#       para desactivar el entorno\nsalir = \"\"\n# Resultado esperado: deactivate",
+   "prueba": "assert salir.strip() == \"deactivate\", \"Pista: es una sola palabra en inglés: desactivar.\""
+  },
+  {
+   "titulo": "¿Está activado?",
+   "nivel": "medio",
+   "codigo": "prompts = [\"(venv) $\", \"$\",\n           \"(chistes) $\", \"$\"]\n# TODO: guarda en activados cuántas\n#       terminales tienen un entorno\n#       activado (empiezan con \"(\")\nactivados = 0\n# Resultado esperado: 2",
+   "prueba": "assert activados == 2, \"Pista: cuenta los prompts que empiezan con un paréntesis.\""
+  },
+  {
+   "titulo": "En tu compu: adentro y afuera",
+   "nivel": "medio",
+   "codigo": "# En la terminal:\n# TODO 1: crea y activa un entorno\n# TODO 2: pip install pyjokes\n# TODO 3: deactivate y pip list\n# Resultado esperado: afuera no está\n#   pyjokes",
+   "editor": false
+  },
+  {
+   "titulo": "Reto: requirements.txt",
+   "nivel": "reto",
+   "codigo": "req = \"\"\"emoji==2.14.1\nrequests==2.32.3\"\"\"\n# Así se ve la lista que crea: pip freeze > requirements.txt\n# TODO: imprime cada paquete y su versión, separados por un espacio\n# Resultado esperado: emoji 2.14.1 / requests 2.32.3",
+   "salida": "emoji 2.14.1\nrequests 2.32.3"
+  }
+ ]
+}
