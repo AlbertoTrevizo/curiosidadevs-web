@@ -1,0 +1,47 @@
+{
+ "dia": 24,
+ "tema": "Estadística",
+ "modo": "oscuro",
+ "que_es": [
+  "¿Promedio o mediana?",
+  "statistics.median(datos)  # el de en medio"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "El promedio",
+   "nivel": "facil",
+   "codigo": "import statistics\ncalificaciones = [8, 9, 7, 10, 6]\n# TODO: imprime el promedio con\n#       statistics.mean\n# Resultado esperado: 8",
+   "salida": "8"
+  },
+  {
+   "titulo": "La mediana",
+   "nivel": "facil",
+   "codigo": "import statistics\nminutos = [12, 15, 11, 30, 14]\n# TODO: imprime la mediana de los\n#       minutos con statistics.median\n# Resultado esperado: 14",
+   "salida": "14"
+  },
+  {
+   "titulo": "La más vendida",
+   "nivel": "facil",
+   "codigo": "import statistics\ntallas = [\"M\", \"S\", \"M\", \"L\", \"M\"]\n# TODO: imprime la talla que más se\n#       repite con statistics.mode\n# Resultado esperado: M",
+   "salida": "M"
+  },
+  {
+   "titulo": "¿Cuál describe mejor?",
+   "nivel": "medio",
+   "codigo": "import statistics\nedades = [20, 22, 21, 23, 64]\n# TODO: imprime el promedio y la\n#       mediana en la misma línea\n# Resultado esperado: 30 22",
+   "salida": "30 22"
+  },
+  {
+   "titulo": "¿Hay un dato extremo?",
+   "nivel": "medio",
+   "codigo": "import statistics\nprecios = [100, 110, 105, 900]\n# TODO: si el promedio y la mediana se\n#       separan más de 50, imprime\n#       \"extremo\"; si no, \"parejo\"\n# Resultado esperado: extremo",
+   "salida": "extremo"
+  },
+  {
+   "titulo": "Reto: sin statistics",
+   "nivel": "reto",
+   "codigo": "datos = [3, 9, 1, 7, 5]\n# TODO 1: calcula el promedio sin statistics (sum y len)\n# TODO 2: calcula la mediana: ordena con sorted y toma el de en medio\npromedio = 0\nmediana = 0\n# Resultado esperado: promedio 5 y mediana 5",
+   "prueba": "assert promedio == 5 and mediana == 5, \"Pista: sum(datos) / len(datos); y sorted(datos)[len(datos) // 2].\""
+  }
+ ]
+}
