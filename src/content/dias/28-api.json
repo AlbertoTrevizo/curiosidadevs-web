@@ -1,0 +1,53 @@
+{
+ "dia": 28,
+ "tema": "APIs",
+ "modo": "oscuro",
+ "que_es": [
+  "¿Qué es una API?",
+  "requests.get(url).json()  # pides datos y llegan como diccionario"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "De JSON a diccionario",
+   "nivel": "facil",
+   "codigo": "import json\ntexto = '{\"name\": \"Leanne\", \"id\": 1}'\n# TODO: conviértelo con json.loads e\n#       imprime el nombre (\"name\")\n# Resultado esperado: Leanne",
+   "salida": "Leanne"
+  },
+  {
+   "titulo": "Saca el correo",
+   "nivel": "facil",
+   "codigo": "datos = {\"name\": \"Leanne\",\n         \"email\": \"Sincere@april.biz\"}\n# TODO: imprime el correo con su clave\n# Resultado esperado: Sincere@april.biz",
+   "salida": "Sincere@april.biz"
+  },
+  {
+   "titulo": "Una lista de usuarios",
+   "nivel": "medio",
+   "codigo": "import json\ntexto = ('[{\"name\": \"Ana\"},'\n         ' {\"name\": \"Luis\"}]')\n# TODO: convierte el texto e imprime\n#       el nombre de cada usuario\n# Resultado esperado: Ana / Luis",
+   "salida": "Ana\nLuis"
+  },
+  {
+   "titulo": "¿Cuántas completadas?",
+   "nivel": "medio",
+   "codigo": "tareas = [\n  {\"title\": \"lavar\", \"completed\": True},\n  {\"title\": \"leer\", \"completed\": False},\n  {\"title\": \"correr\", \"completed\": True},\n]\n# TODO: imprime cuántas tareas están\n#       completadas\n# Resultado esperado: 2",
+   "salida": "2"
+  },
+  {
+   "titulo": "El clima",
+   "nivel": "medio",
+   "codigo": "clima = {\"ciudad\": \"León\",\n         \"actual\": {\"temp\": 24,\n                    \"cielo\": \"soleado\"}}\n# TODO: imprime la temperatura actual\n#       (es un diccionario dentro de\n#       otro)\n# Resultado esperado: 24",
+   "salida": "24"
+  },
+  {
+   "titulo": "En tu compu: una API real",
+   "nivel": "medio",
+   "codigo": "# pip install requests\nimport requests\nurl = (\"https://jsonplaceholder\"\n       \".typicode.com/todos/3\")\n# TODO 1: r = requests.get(url)\n# TODO 2: datos = r.json()\n# TODO 3: imprime title y completed\n# Resultado esperado: un título y\n#   True o False",
+   "editor": false
+  },
+  {
+   "titulo": "Reto: filtra la respuesta",
+   "nivel": "reto",
+   "codigo": "import json\ntexto = '[{\"name\": \"Ana\", \"city\": \"León\"}, {\"name\": \"Luis\", \"city\": \"Puebla\"}, {\"name\": \"Eva\", \"city\": \"León\"}]'\n# TODO: imprime, en orden alfabético, los nombres de los usuarios de León\n# Resultado esperado: Ana / Eva",
+   "salida": "Ana\nEva"
+  }
+ ]
+}
