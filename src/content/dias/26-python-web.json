@@ -1,0 +1,47 @@
+{
+ "dia": 26,
+ "tema": "Python para web",
+ "modo": "oscuro",
+ "que_es": [
+  "¿Qué es una ruta?",
+  "@app.route(\"/contacto\")  # cada dirección es una función"
+ ],
+ "ejercicios": [
+  {
+   "titulo": "La función de una ruta",
+   "nivel": "facil",
+   "codigo": "# En Flask, cada ruta llama a una función\n# que devuelve el texto de la página.\n# TODO: haz que inicio devuelva\n#       \"Bienvenido\"\ndef inicio():\n    return \"\"\n# Resultado esperado: Bienvenido",
+   "prueba": "assert inicio() == \"Bienvenido\", \"Pista: return 'Bienvenido'\""
+  },
+  {
+   "titulo": "Otra ruta",
+   "nivel": "facil",
+   "codigo": "def inicio():\n    return \"Bienvenido\"\n\ndef contacto():\n    return \"hola@misitio.com\"\n\nrutas = {\"/\": inicio}\n# TODO: agrega la ruta \"/contacto\"\n#       con su función\nprint(rutas[\"/contacto\"]())\n# Resultado esperado: hola@misitio.com",
+   "salida": "hola@misitio.com"
+  },
+  {
+   "titulo": "Una parte variable",
+   "nivel": "medio",
+   "codigo": "# @app.route(\"/hola/<nombre>\")\n# TODO: haz que hola devuelva\n#       \"Hola, \" y el nombre\ndef hola(nombre):\n    return \"\"\nprint(hola(\"Ana\"))\n# Resultado esperado: Hola, Ana",
+   "salida": "Hola, Ana"
+  },
+  {
+   "titulo": "El doble",
+   "nivel": "medio",
+   "codigo": "# @app.route(\"/doble/<int:numero>\")\n# TODO: devuelve el doble del número,\n#       convertido a texto con str()\ndef doble(numero):\n    return \"\"\nprint(doble(21))\n# Resultado esperado: 42",
+   "prueba": "assert doble(21) == \"42\", \"Pista: return str(numero * 2) (Flask necesita texto, no un número)\""
+  },
+  {
+   "titulo": "En tu compu: tu primer sitio",
+   "nivel": "medio",
+   "codigo": "# pip install flask\nfrom flask import Flask\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef inicio():\n    return \"Mi sitio\"\n# TODO: agrega /acerca y\n#       /doble/<int:numero>\napp.run(debug=True)\n# Resultado esperado: abre\n#   localhost:5000/doble/21 y ve 42",
+   "editor": false
+  },
+  {
+   "titulo": "Reto: un mini Flask",
+   "nivel": "reto",
+   "codigo": "def visitar(url):\n    # TODO: si url es \"/\", devuelve \"Bienvenido\"\n    # TODO: si empieza con \"/hola/\", devuelve \"Hola, \" + lo que sigue\n    # TODO: si no, devuelve \"404\"\n    return \"\"\n\nprint(visitar(\"/\"))\nprint(visitar(\"/hola/Ana\"))\nprint(visitar(\"/nada\"))\n# Resultado esperado: Bienvenido / Hola, Ana / 404",
+   "salida": "Bienvenido\nHola, Ana\n404"
+  }
+ ]
+}
