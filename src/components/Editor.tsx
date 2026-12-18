@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { EditorView, basicSetup } from "codemirror";
 import { python } from "@codemirror/lang-python";
-import { Decoration, ViewPlugin, type DecorationSet } from "@codemirror/view";
+import { indentWithTab } from "@codemirror/commands";
+import { indentUnit } from "@codemirror/language";
+import { Decoration, ViewPlugin, keymap, type DecorationSet } from "@codemirror/view";
 import { rangos } from "../lib/pinta";
 
 type Props = { codigo: string; salida?: string; prueba?: string; entrada?: string; archivo: string };
@@ -28,6 +30,12 @@ const tema = EditorView.theme({
   ".cm-c, .cm-c *": { color: "#9A937F !important" }, ".cm-s, .cm-s *": { color: "#B5654A !important" },
   ".cm-res, .cm-res *": { color: "#4E8A5A !important" }, ".cm-todo, .cm-todo *": { color: "#C17F5E !important", fontWeight: "700" },
 });
+
+// Tab / Shift+Tab indentan con 4 espacios. Para salir con el teclado: Escape y luego Tab (lo trae CodeMirror).
+const tabulador = [
+  indentUnit.of("    "), keymap.of([indentWithTab]),
+  EditorView.contentAttributes.of({ "aria-label": "Editor de Python. Para salir, presiona Escape y luego Tab." }),
+];
 
 // Un solo worker por página; se recrea si se termina por tiempo.
 let worker: Worker | null = null;
@@ -73,7 +81,7 @@ export default function Editor({ codigo, salida, prueba, entrada, archivo }: Pro
   const usaInput = codigo.includes("input(");
 
   useEffect(() => {
-    vista.current = new EditorView({ doc: codigo, parent: host.current!, extensions: [basicSetup, python(), pintado, tema, EditorView.lineWrapping] });
+    vista.current = new EditorView({ doc: codigo, parent: host.current!, extensions: [basicSetup, python(), tabulador, pintado, tema, EditorView.lineWrapping] });
     return () => vista.current?.destroy();
   }, [codigo]);
 
